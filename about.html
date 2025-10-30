@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Roberto Arnao III</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            padding: 20px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #39ff14, #00ff80);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #39ff14;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+        }
+
+        .nav-links a.active {
+            color: #39ff14;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #39ff14;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 8px #39ff14;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #39ff14;
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+            box-shadow: 0 0 5px rgba(57, 255, 20, 0.7);
+        }
+
+        /* About Section */
+        .about {
+            padding: 20px 0;
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .about-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .about-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, #39ff14, #00ff80);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+        }
+
+        .about h2 {
+            font-size: 1.8rem;
+            margin: 25px 0 15px;
+            color: #39ff14;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .info-item {
+            background: rgba(30, 30, 30, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #39ff14;
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.1);
+        }
+
+        .info-item h3 {
+            color: #39ff14;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .info-item p {
+            color: #ccc;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .highlight {
+            color: #39ff14;
+            font-weight: 600;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            width: 350px;
+            background: linear-gradient(135deg, #111 0%, #222 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.2);
+            border: 2px solid rgba(57, 255, 20, 0.3);
+            position: relative;
+            margin-top: -150px;
+        }
+
+        .card-header {
+            height: 120px;
+            background: linear-gradient(90deg, #0a3d0a, #1a5a1a);
+            position: relative;
+        }
+
+        .card-body {
+            padding: 100px 20px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #1a1a1a;
+            position: absolute;
+            top: -75px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            color: #39ff14;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+            overflow: hidden;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-img .fallback-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .profile-title {
+            color: #39ff14;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #39ff14;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .profile-bio {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(57, 255, 20, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #39ff14;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(57, 255, 20, 0.3);
+        }
+
+        .social-links a:hover {
+            background: rgba(57, 255, 20, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            color: #39ff14;
+            opacity: 0.7;
+            font-size: 24px;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 70%;
+            left: 15%;
+            animation-delay: 1s;
+        }
+
+        .floating-element:nth-child(3) {
+            top: 40%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(4) {
+            top: 80%;
+            right: 20%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .about {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 0;
+            }
+
+            .about-content {
+                padding-right: 0;
+                margin-bottom: 50px;
+            }
+
+            .about h1 {
+                font-size: 3rem;
+            }
+
+            .profile-card {
+                margin-top: 20px;
+                width: 320px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.95);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 40px;
+                transition: right 0.5s ease;
+                z-index: 99;
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 22px;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-links {
+                width: 100%;
+            }
+
+            .about h1 {
+                font-size: 2.5rem;
+            }
+
+            .profile-card {
+                width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <div class="logo">Arnao.Dev</div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html">Home</a>
+                    <a href="#" class="active">About</a>
+                    <a href="skills.html">Skills</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </nav>
+        </header>
+
+        <section class="about">
+            <div class="about-content">
+                <h1>About Me</h1>
+                <p>I'm <span class="highlight">Roberto Arnao III</span>, a passionate Information Technology student with a unique blend of technical skills and a love for soccer. My journey combines the discipline of sports with the innovation of technology.</p>
+                
+                <h2>Education & Background</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h3>Education</h3>
+                        <p>Bachelor of Information Technology at Western Institute of Technology</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Age</h3>
+                        <p>20 years old</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Location</h3>
+                        <p>Janiuay, Iloilo, Philippines</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Interests</h3>
+                        <p>Soccer, Programming, Web Development</p>
+                    </div>
+                </div>
+                
+                <h2>My Philosophy</h2>
+                <p>Just like in soccer where strategy, teamwork, and precision lead to victory, I approach coding with the same mindset. Every project is a match where planning, collaboration, and attention to detail determine success.</p>
+                
+                <p>When I'm not studying or coding, you'll likely find me on the soccer field, where I've learned valuable lessons about perseverance, strategy, and teamwork that I apply to my technical projects.</p>
+            </div>
+            
+            <div class="about-image">
+                <div class="profile-card">
+                    <div class="card-header"></div>
+                    <div class="card-body">
+                        <div class="profile-img">
+                            <!-- Your image is hardcoded here -->
+                            <img src="qwe.png" alt="Roberto Arnao III" onerror="this.style.display='none'; document.querySelector('.fallback-icon').style.display='flex';">
+                            
+                        </div>
+                        <h2 class="profile-name">Roberto Arnao III</h2>
+                        <p class="profile-title">IT Student & Soccer Enthusiast</p>
+                        
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <div class="stat-value">20</div>
+                                <div class="stat-label">Age</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">BSIT</div>
+                                <div class="stat-label">Program</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">WIT</div>
+                                <div class="stat-label">School</div>
+                            </div>
+                        </div>
+                        
+                        <p class="profile-bio">Combining the passion for soccer with the precision of coding to create innovative digital solutions.</p>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="floating-elements">
+                <div class="floating-element"><i class="fas fa-code"></i></div>
+                <div class="floating-element"><i class="fas fa-futbol"></i></div>
+                <div class="floating-element"><i class="fas fa-laptop-code"></i></div>
+                <div class="floating-element"><i class="fas fa-graduation-cap"></i></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Hamburger menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            
+            // Close menu when clicking on a link
+            const navItems = document.querySelectorAll('.nav-links a');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            // Check if image loads successfully
+            const profileImg = document.querySelector('.profile-img img');
+            profileImg.addEventListener('load', function() {
+                // Image loaded successfully, hide fallback icon
+                document.querySelector('.fallback-icon').style.display = 'none';
+            });
+            
+            profileImg.addEventListener('error', function() {
+                // Image failed to load, show fallback icon
+                this.style.display = 'none';
+                document.querySelector('.fallback-icon').style.display = 'flex';
+            });
+        });
+    </script>
+</body>
+</html>

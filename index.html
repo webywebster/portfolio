@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech & Soccer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            padding: 20px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #39ff14, #00ff80);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #39ff14;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #39ff14;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 8px #39ff14;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 85vh;
+            position: relative;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #39ff14, #00ff80);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 3.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #ccc;
+            max-width: 500px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: #39ff14;
+            border: 2px solid #39ff14;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            background: rgba(57, 255, 20, 0.1);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Soccer Field */
+        .soccer-field {
+            width: 400px;
+            height: 500px;
+            background: linear-gradient(135deg, #0a3d0a 0%, #1a5a1a 100%);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.2);
+            border: 2px solid rgba(57, 255, 20, 0.3);
+        }
+
+        .field-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+        }
+
+        .center-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+        }
+
+        .center-spot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+        }
+
+        .penalty-area {
+            position: absolute;
+            width: 120px;
+            height: 300px;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .penalty-area.left {
+            left: 0;
+            border-right: none;
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .penalty-area.right {
+            right: 0;
+            border-left: none;
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+
+        /* Computer Elements */
+        .laptop {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 180px;
+            background: #111;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+            z-index: 2;
+        }
+
+        .laptop-screen {
+            width: 280px;
+            height: 160px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            margin: 10px auto;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #39ff14;
+        }
+
+        .code-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 15px;
+            color: #39ff14;
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .laptop-base {
+            position: absolute;
+            width: 340px;
+            height: 15px;
+            background: #222;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 0 0 5px 5px;
+        }
+
+        .soccer-ball {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            top: 30%;
+            left: 60%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            z-index: 3;
+            animation: bounce 4s infinite ease-in-out;
+        }
+
+        .soccer-ball::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: 2px solid #333;
+            border-radius: 50%;
+        }
+
+        .soccer-ball::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: 2px solid #333;
+            border-radius: 50%;
+            transform: rotate(90deg);
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            50% {
+                transform: translateY(0) translateX(20px);
+            }
+            75% {
+                transform: translateY(-15px) translateX(10px);
+            }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            color: #39ff14;
+            opacity: 0.7;
+            font-size: 24px;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 70%;
+            left: 15%;
+            animation-delay: 1s;
+        }
+
+        .floating-element:nth-child(3) {
+            top: 40%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(4) {
+            top: 80%;
+            right: 20%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 0;
+            }
+
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero h1 span {
+                font-size: 2.8rem;
+            }
+
+            .soccer-field {
+                width: 350px;
+                height: 450px;
+            }
+
+            .laptop {
+                width: 250px;
+                height: 150px;
+            }
+
+            .laptop-screen {
+                width: 230px;
+                height: 130px;
+            }
+
+            .laptop-base {
+                width: 280px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 16px;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero h1 span {
+                font-size: 2.2rem;
+            }
+
+            .soccer-field {
+                width: 300px;
+                height: 380px;
+            }
+
+            .laptop {
+                width: 220px;
+                height: 130px;
+            }
+
+            .laptop-screen {
+                width: 200px;
+                height: 110px;
+            }
+
+            .laptop-base {
+                width: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <div class="logo">Arnao.Dev</div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="skills.html">Skills</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="contacts.html">Contact</a>
+                </div>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to my<br><span>Digital Pitch</span></h1>
+                <p>Where the passion for soccer meets the precision of coding. Explore my journey through the intersection of sports and technology.</p>
+                <a href="#" class="cta-button">Explore My Work <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-image">
+                <div class="soccer-field">
+                    <div class="field-lines"></div>
+                    <div class="center-circle"></div>
+                    <div class="center-spot"></div>
+                    <div class="penalty-area left"></div>
+                    <div class="penalty-area right"></div>
+                    
+                    <div class="laptop">
+                        <div class="laptop-screen">
+                            <div class="code-lines">
+                                > const passion = "soccer";<br>
+                                > const skill = "coding";<br>
+                                > let portfolio = passion + skill;<br>
+                                > console.log(portfolio);<br>
+                                >> "SoccerTech Portfolio"<br>
+                                > <span class="blinking-cursor">|</span>
+                            </div>
+                        </div>
+                        <div class="laptop-base"></div>
+                    </div>
+                    
+                    <div class="soccer-ball"></div>
+                </div>
+            </div>
+            
+            <div class="floating-elements">
+                <div class="floating-element"><i class="fas fa-code"></i></div>
+                <div class="floating-element"><i class="fas fa-futbol"></i></div>
+                <div class="floating-element"><i class="fas fa-laptop-code"></i></div>
+                <div class="floating-element"><i class="fas fa-trophy"></i></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Add blinking cursor effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const cursor = document.querySelector('.blinking-cursor');
+            setInterval(() => {
+                cursor.style.opacity = cursor.style.opacity === '0' ? '1' : '0';
+            }, 500);
+        });
+    </script>
+</body>
+</html>
